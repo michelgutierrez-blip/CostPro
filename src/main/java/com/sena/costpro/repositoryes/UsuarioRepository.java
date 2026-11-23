@@ -7,5 +7,5 @@ import com.sena.costpro.models.usuarios.Usuario;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
-    boolean exisexistsByTipoDocAndNumDoc(TipoDocumento tipoDocumento, String numDoc);
+    boolean existsByTipoDocAndNumDoc(TipoDocumento tipoDocumento, String numDoc);
 }
