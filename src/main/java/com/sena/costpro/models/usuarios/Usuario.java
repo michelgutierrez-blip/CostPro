@@ -1,5 +1,7 @@
 package com.sena.costpro.models.usuarios;
 
+import java.time.LocalDate;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -29,6 +31,9 @@ public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "fecha_nacimiento", nullable = false) 
+    private LocalDate fecNa;
 
     @ManyToOne (fetch = FetchType.LAZY )
     @JoinColumn (name = "tipo_doc", nullable = false)
