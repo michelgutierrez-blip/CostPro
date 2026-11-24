@@ -1,0 +1,21 @@
+package com.sena.costpro.dtos;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@SuperBuilder
+public class TrabajadorDto extends UsuarioDto{
+
+ private LocalDate fechaIngreso;
+ private LocalTime horasTrabajadas;
+ private Integer salario;
+ private LocalDate fechaContratacion; 
+}
