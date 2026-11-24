@@ -15,7 +15,8 @@ public interface UsuarioMapper {
     @Mapping (source = "tel", target = "tele")
     @Mapping (source = "cor", target = "corre")
     @Mapping (source = "numDoc", target = "numeDoc")
-    @Mapping (source = "tipDoc.abre", target = "tipoDoc")
+    @Mapping (source = "tipDoc.id", target = "tipoDoc")
+    @Mapping (source = "fecNa", target = "fechNaci")
     UsuarioDto convierteaDto(Usuario usuario);
 
     //convertir de DTO a Entidad
@@ -26,5 +27,6 @@ public interface UsuarioMapper {
     @Mapping (source = "tele", target = "tel")
     @Mapping (source = "corre", target = "cor")
     @Mapping (source = "numeDoc", target = "numDoc")
+    @Mapping (source = "fechNaci", target = "fecNa")
     Usuario convierteaEntidad(UsuarioDto usuarioDto);
 }

@@ -13,6 +13,7 @@ import com.sena.costpro.repositoryes.UsuarioRepository;
 import com.sena.costpro.services.UsuarioService;
 
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service 
@@ -24,6 +25,7 @@ public class UsuarioServiceImpl implements UsuarioService {
     private final UsuarioMapper usuarioMapper;
 
     @Override
+    @Transactional 
     public UsuarioDto guardar(UsuarioDto usuarioDto) {
         // 2. Buscas el TipoDocumento en la BD usando el Byte que viene del DTO
         TipoDocumento tipoDoc = tipoDocRepo.findById(usuarioDto.getTipoDoc())
