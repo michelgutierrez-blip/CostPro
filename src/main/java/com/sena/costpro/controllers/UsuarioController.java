@@ -1,5 +1,7 @@
 package com.sena.costpro.controllers;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -14,26 +16,25 @@ import com.sena.costpro.services.UsuarioService;
 
 import lombok.RequiredArgsConstructor;
 
-@RestController 
-@RequestMapping ("/api/usuario")
-@RequiredArgsConstructor 
+@RestController
+@RequestMapping("/api/usuario")
+@RequiredArgsConstructor
 public class UsuarioController {
     private final UsuarioService usuarioService;
 
-    // Registrar usuario 
+    // Registrar usuario
     @PostMapping("/registrar")
-    public  ResponseEntity<UsuarioDto> guardar(@RequestBody UsuarioDto usuarioDto) {
+    public ResponseEntity<UsuarioDto> guardar(@RequestBody UsuarioDto usuarioDto) {
         UsuarioDto usuarioGuardado = usuarioService.guardar(usuarioDto);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(usuarioGuardado);
     }
 
-    @PostMapping("/lista")
-    public ResponseEntity<UsuarioDto> consultaIdpost(@RequestBody UsuarioDto dto) {
-        UsuarioDto encontrado = usuarioService.consultarPorId(dto.getId());
-        return ResponseEntity.ok(encontrado);
-    }
+    @PostMapping("/todos")
+public ResponseEntity<List<UsuarioDto>> listarTodos() {
+    return ResponseEntity.ok(usuarioService.listarTodos());
+}
 
     @PostMapping("/actualizar")
     public ResponseEntity<UsuarioDto> update(@RequestBody UsuarioDto dto) {
@@ -42,9 +43,9 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioActualizado);
     }
 
-    @DeleteMapping ("/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> eliminar(@PathVariable Long id) {
         usuarioService.eliminar(id);
-        return  ResponseEntity.ok("Usuario con id :" + id + "Eliminado correctamente");
+        return ResponseEntity.ok("Usuario con id :" + id + " Eliminado correctamente");
     }
 }
