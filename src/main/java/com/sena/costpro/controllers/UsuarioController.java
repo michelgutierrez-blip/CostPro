@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -37,10 +38,13 @@ public ResponseEntity<List<UsuarioDtoResponse>> listarTodos() {
     return ResponseEntity.ok(usuarioService.listarTodos());
 }
 
-    @PostMapping("/actualizar")
-    public ResponseEntity<UsuarioDto> update(@RequestBody UsuarioDto dto) {
+    @PutMapping("/actualizar")
+    public ResponseEntity<UsuarioDtoResponse> update2(
+            @RequestBody UsuarioDto dto) {
         Long id = dto.getId();
-        UsuarioDto usuarioActualizado = usuarioService.actualizar(id, dto);
+        UsuarioDtoResponse usuarioActualizado = usuarioService.actualizar(
+                id, dto);
+
         return ResponseEntity.ok(usuarioActualizado);
     }
 
