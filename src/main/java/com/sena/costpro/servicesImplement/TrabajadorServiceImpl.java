@@ -59,7 +59,6 @@ public class TrabajadorServiceImpl implements TrabajadorService {
         trabajadorEncontrado.setApe(trabajadorDto.getApell());
         trabajadorEncontrado.setDir(trabajadorDto.getDirec());
         trabajadorEncontrado.setTel(trabajadorDto.getTele());
-        trabajadorEncontrado.setCor(trabajadorDto.getCorre());
         trabajadorEncontrado.setFechaIngreso(trabajadorDto.getFechaIngreso());
         trabajadorEncontrado.setHorasTrabajadas(trabajadorDto.getHorasTrabajadas());
         trabajadorEncontrado.setSalario(trabajadorDto.getSalario());
