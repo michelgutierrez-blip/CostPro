@@ -3,21 +3,22 @@ package com.sena.costpro.services;
 import java.util.List;
 
 import com.sena.costpro.dtos.UsuarioDto;
+import com.sena.costpro.dtos.UsuarioDtoResponse;
 
 public interface UsuarioService {
 
     
     // Registrar un nuevo usuario
-    UsuarioDto guardar(UsuarioDto usuarioDto);
+    UsuarioDtoResponse guardar(UsuarioDto usuarioDto);
 
     // Listar todos los usuarios
-    List<UsuarioDto> listarTodos();
+    List<UsuarioDtoResponse> listarTodos();
 
     // Consultar usuario por ID
-    UsuarioDto consultarPorId(Long id);
+    UsuarioDtoResponse consultarPorId(Long id);
 
     // Actualizar usuario
-    UsuarioDto actualizar(Long id, UsuarioDto usuarioDto);
+    UsuarioDtoResponse actualizar(Long id, UsuarioDto usuarioDto);
 
     // Eliminar usuario
     void eliminar(Long id);

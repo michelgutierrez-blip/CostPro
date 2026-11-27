@@ -37,7 +37,7 @@ public class UsuarioDto {
     // numDoc no puede ser nulo y debe ser positivo
     @NotNull(message = "El número de documento es obligatorio")
     @Positive(message = "El número de documento debe ser positivo")
-    private Long numeDoc;
+    private String numeDoc;
 
     @NotBlank (message =  "El nombre es obligatorio")
     @Size (min = 2 , max = 60, message = "El nombre debe tener entre 2 y 60 caracteres")
@@ -56,14 +56,11 @@ public class UsuarioDto {
 
 
     //auteticacion
-    @NotBlank(message = "El correo es obligatorio")
-    @Size(max = 120, message = "El correo no puede superar los 120 caracteres")
+    @NotBlank(message = "El nombre de usuario es obligatorio")
+    // El user debe ser un correo electrónico válido
     @Email(message = "El formato del correo electrónico no es válido")
-    @Pattern(
-    regexp = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$", 
-    message = "El correo electrónico debe tener un formato válido (ejemplo@dominio.com)"
-    )
-    private String corre;
+    @Size(max = 80, message = "El usuario no puede superar los 80 caracteres")
+    private String user;
 
     @NotBlank(message = "La contraseña es obligatoria")
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)

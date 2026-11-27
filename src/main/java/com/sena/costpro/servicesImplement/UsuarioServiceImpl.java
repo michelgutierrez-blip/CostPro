@@ -2,60 +2,104 @@ package com.sena.costpro.servicesImplement;
 
 import java.util.List;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.sena.costpro.dtos.UsuarioDto;
+import com.sena.costpro.dtos.UsuarioDtoResponse;
 import com.sena.costpro.mappers.UsuarioMapper;
 import com.sena.costpro.models.usuarios.TipoDocumento;
 import com.sena.costpro.models.usuarios.Usuario;
+import com.sena.costpro.models.usuarios.auth.UsuarioAuth;
 import com.sena.costpro.repositoryes.TipoDocRepository;
+import com.sena.costpro.repositoryes.UsuarioAuthRepository;
 import com.sena.costpro.repositoryes.UsuarioRepository;
 import com.sena.costpro.services.UsuarioService;
 
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service 
 @RequiredArgsConstructor 
 public class UsuarioServiceImpl implements UsuarioService {
 
-    private final TipoDocRepository tipoDocRepo;
     private final UsuarioRepository usuarioRepository;
+    private final UsuarioAuthRepository usuarioAuthRepository;
+    private final TipoDocRepository tipoDocRepo;
     private final UsuarioMapper usuarioMapper;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional 
-    public UsuarioDto guardar(UsuarioDto usuarioDto) {
-        // 2. Buscas el TipoDocumento en la BD usando el Byte que viene del DTO
+    public UsuarioDtoResponse guardar(UsuarioDto usuarioDto) {
+
+        // 1. Validar que el tipo de documento exista
+        if (usuarioAuthRepository.existsByUser(usuarioDto.getUser())){
+            throw new  IllegalArgumentException(
+                "El user de usuario ya se encuentra registrado");
+        }
+        // 2. Validar que el tipo de documento exista
         TipoDocumento tipoDoc = tipoDocRepo.findById(usuarioDto.getTipoDoc())
-                .orElseThrow(() -> new EntityNotFoundException("Tipo de documento no encontrado con id: " + usuarioDto.getTipoDoc()));
+                .orElseThrow(() -> new EntityNotFoundException("Tipo de documento no encontrado"));
 
-        // 3. Conviertes el DTO a entidad y le asignas el TipoDocumento encontrado
+        // 3. Validar que el docuemnto no este registrado
+        if (usuarioRepository.existsByTipoDocAndNumDoc(
+            tipoDoc,usuarioDto.getNumeDoc())) {
+                throw new IllegalArgumentException(
+                    "El documento ya se encuentra registrado"
+                );
+        }
+
+        // 4. Convertir DTO a entidad Usuario
         Usuario usuario = usuarioMapper.convierteaEntidad(usuarioDto);
-        usuario.setTipDoc(tipoDoc); // Usa el setter de tu entidad Usuario
 
-        // 4. Guardas y devuelves el resultado convertido a DTO
+        // los datos que no se optinene desde el mapper, se asignan manualmente, como el
+        // id, tipo de documento y ciudad.
+        usuario.setId(null);
+        usuario.setTipDoc(tipoDoc);
+
+        // 6. Guardar Usuario
         Usuario usuarioGuardado = usuarioRepository.save(usuario);
+
+        // 7. Crear las credenciales de autenticación
+        UsuarioAuth usuarioAuth = UsuarioAuth.builder()
+                .usuario(usuarioGuardado)
+                .user(usuarioDto.getUser())
+                .pass(passwordEncoder.encode(usuarioDto.getPassword()))
+                .build();
+
+        // 8. Guardar credenciales
+        usuarioAuthRepository.save(usuarioAuth);
+
+        // 8. Retornar información del usuario
         return usuarioMapper.convierteaDto(usuarioGuardado);
+
     }
 
-    @Override 
-    public List<UsuarioDto> listarTodos() {
-        return usuarioRepository.findAll().stream()
-                .map(usuarioMapper::convierteaDto)
-                .toList();
+    // Listar todos los Usuarios
+    @Override
+    // el readOnly = true indica que la transacción es de solo lectura, lo que
+    // significa que no se realizarán cambios en la base de datos durante la
+    // ejecución del método. Esto puede mejorar el rendimiento y la eficiencia de la
+    // consulta.
+    @Transactional(readOnly = true)
+    public List<UsuarioDtoResponse> listarTodos() {
+        return usuarioRepository.findAll()
+        .stream()
+        .map(usuarioMapper::convierteaDto)
+        .toList();
     }
 
     @Override
-    public UsuarioDto consultarPorId(Long id) {
+    public UsuarioDtoResponse consultarPorId(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
         .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado con id: " + id));
         return usuarioMapper.convierteaDto(usuario);
     }
 
     @Override
-    public UsuarioDto actualizar(Long id, UsuarioDto usuarioDto) {
+    public UsuarioDtoResponse actualizar(Long id, UsuarioDto usuarioDto) {
         Usuario usuarioEncontrado = usuarioRepository.findById(id)
         .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado con id: " + id));
 
@@ -64,7 +108,6 @@ public class UsuarioServiceImpl implements UsuarioService {
         usuarioEncontrado.setApe(usuarioDto.getApell());
         usuarioEncontrado.setDir(usuarioDto.getDirec());
         usuarioEncontrado.setTel(usuarioDto.getTele());
-        usuarioEncontrado.setCor(usuarioDto.getCorre());
 
         Usuario usuarioActualizado = usuarioRepository.save(usuarioEncontrado);
         return usuarioMapper.convierteaDto(usuarioActualizado);

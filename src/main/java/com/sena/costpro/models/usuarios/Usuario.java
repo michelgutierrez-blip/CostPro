@@ -54,7 +54,4 @@ public class Usuario {
     @Column(name = "telefono", nullable = false, length = 60)
     private String tel;
 
-    @Column(name = "correo", nullable = false, length = 60, unique = true)
-    private String cor;
-
 }

@@ -1,13 +1,18 @@
 package com.sena.costpro.models.usuarios.auth;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import com.sena.costpro.models.usuarios.Usuario;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.MapsId;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
@@ -36,5 +41,17 @@ public class UsuarioAuth {
     @Column (name = "username", nullable = false, unique = true, length = 80)
     private String user;
 
-    
+    // Credenciales de acceso 
+    @Column(name = "password", nullable = false, unique = true, length = 80)
+    private String pass;
+
+    // Control de intentos fallidos 
+    @Builder.Default
+    @Column(name = "intentos_fallidos", nullable = false)
+    private Integer intentosFallidos = 0;
+
+    // Asignacion de roles 
+    @OneToMany(mappedBy = "usuarioAuth", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private Set<UsuarioAuthRol> roles = new HashSet<>();
 }
