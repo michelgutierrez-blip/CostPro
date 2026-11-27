@@ -75,7 +75,6 @@ public class ClienteServiceImpl implements ClienteService {
         clienteEncontrado.setApe(clienteDto.getApell());
         clienteEncontrado.setDir(clienteDto.getDirec());
         clienteEncontrado.setTel(clienteDto.getTele());
-        clienteEncontrado.setCor(clienteDto.getCorre());
 
         Cliente clienteActualizado = clienteRepository.save(clienteEncontrado);
 
