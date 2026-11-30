@@ -2,7 +2,7 @@ package com.sena.costpro.repositoryes;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.sena.costpro.models.usuarios.auth.UsuarioAuth;
+import com.sena.costpro.models.auth.UsuarioAuth;
 
 public interface UsuarioAuthRepository extends JpaRepository<UsuarioAuth, Long> {
 

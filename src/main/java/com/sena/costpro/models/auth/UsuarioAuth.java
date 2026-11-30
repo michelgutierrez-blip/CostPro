@@ -1,4 +1,4 @@
-package com.sena.costpro.models.usuarios.auth;
+package com.sena.costpro.models.auth;
 
 import java.util.HashSet;
 import java.util.Set;

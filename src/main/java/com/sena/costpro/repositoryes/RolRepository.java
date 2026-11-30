@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.sena.costpro.models.usuarios.auth.Rol;
+import com.sena.costpro.models.auth.Rol;
 
 public interface RolRepository extends JpaRepository<Rol, Byte> {
 
