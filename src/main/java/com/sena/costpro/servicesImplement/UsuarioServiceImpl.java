@@ -9,9 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 import com.sena.costpro.dtos.UsuarioDto;
 import com.sena.costpro.dtos.UsuarioDtoResponse;
 import com.sena.costpro.mappers.UsuarioMapper;
+import com.sena.costpro.models.auth.UsuarioAuth;
 import com.sena.costpro.models.usuarios.TipoDocumento;
 import com.sena.costpro.models.usuarios.Usuario;
-import com.sena.costpro.models.usuarios.auth.UsuarioAuth;
 import com.sena.costpro.repositoryes.TipoDocRepository;
 import com.sena.costpro.repositoryes.UsuarioAuthRepository;
 import com.sena.costpro.repositoryes.UsuarioRepository;
@@ -44,7 +44,7 @@ public class UsuarioServiceImpl implements UsuarioService {
                 .orElseThrow(() -> new EntityNotFoundException("Tipo de documento no encontrado"));
 
         // 3. Validar que el docuemnto no este registrado
-        if (usuarioRepository.existsByTipoDocAndNumDoc(
+        if (usuarioRepository.existsByTipDocAndNumDoc(
             tipoDoc,usuarioDto.getNumeDoc())) {
                 throw new IllegalArgumentException(
                     "El documento ya se encuentra registrado"

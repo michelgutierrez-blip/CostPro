@@ -1,4 +1,4 @@
-package com.sena.costpro.models.usuarios.auth;
+package com.sena.costpro.models.auth;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
