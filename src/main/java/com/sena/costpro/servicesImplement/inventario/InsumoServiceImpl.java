@@ -106,6 +106,31 @@ public class InsumoServiceImpl implements InsumoService {
         return insumoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException(
                         "Insumo no encontrado con id: " + id));
+            
+    }
+
+        @Override
+    public List<InsumoDto> listarActivos() {
+
+        return insumoRepository.findByActivoTrue().stream()
+                .map(insumoMapper::convierteaDto)
+                .toList();
+    }
+
+        @Override
+    public List<InsumoDto> listarStockBajo() {
+
+        return insumoRepository.findStockBajo().stream()
+                .map(insumoMapper::convierteaDto)
+                .toList();
+    }
+
+        @Override
+    public List<InsumoDto> buscarPorNombre(String nombre) {
+
+        return insumoRepository.findByNombreInsumoContainingIgnoreCase(nombre.trim()).stream()
+                .map(insumoMapper::convierteaDto)
+                .toList();
     }
 
 }

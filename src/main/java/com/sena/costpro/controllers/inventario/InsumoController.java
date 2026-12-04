@@ -46,4 +46,19 @@ public class InsumoController {
         insumoService.eliminar(id);
         return ResponseEntity.noContent().build();
     }
+
+        @GetMapping("/activos")
+    public ResponseEntity<List<InsumoDto>> listarActivos() {
+        return ResponseEntity.ok(insumoService.listarActivos());
+    }
+
+        @GetMapping("/stock-bajo")
+    public ResponseEntity<List<InsumoDto>> listarStockBajo() {
+        return ResponseEntity.ok(insumoService.listarStockBajo());
+    }
+
+        @GetMapping("/buscar")
+    public ResponseEntity<List<InsumoDto>> buscarPorNombre(@RequestParam String nombre) {
+        return ResponseEntity.ok(insumoService.buscarPorNombre(nombre));
+    }
 }

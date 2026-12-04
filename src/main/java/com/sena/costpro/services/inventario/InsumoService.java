@@ -21,4 +21,12 @@ public interface InsumoService {
     // Eliminar insumo (borrado lógico: lo marca como inactivo)
     void eliminar(Long id);
 
+    // Listar solo los insumos activos
+    List<InsumoDto> listarActivos();
+
+     // Listar insumos activos con stock igual o menor al mínimo
+    List<InsumoDto> listarStockBajo();
+
+    // Buscar insumos cuyo nombre contenga el texto indicado
+    List<InsumoDto> buscarPorNombre(String nombre);
 }
