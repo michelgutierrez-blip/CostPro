@@ -8,17 +8,18 @@ import org.mapstruct.Mapping;
 import com.sena.costpro.dtos.TrabajadorDto;
 import com.sena.costpro.models.usuarios.Trabajador;
 
-@Mapper (componentModel = "spring")
+@Mapper(componentModel = "spring")
 public interface TrabajadorMapper {
-    
-     // Entidad -> DTO
+
+    // Entidad -> DTO
     @Mapping(source = "nom", target = "nomb")
     @Mapping(source = "ape", target = "apell")
     @Mapping(source = "dir", target = "direc")
     @Mapping(source = "tel", target = "tele")
     @Mapping(source = "numDoc", target = "numeDoc")
     @Mapping(source = "tipDoc.id", target = "tipoDoc")
-    @Mapping(source = "fecNa", target = "fechNaci") 
+    @Mapping(source = "fecNa", target = "fechNaci")
+    @Mapping(target = "user", ignore = true)
     @Mapping(target = "password", ignore = true)
     TrabajadorDto convierteaDto(Trabajador trabajador);
 
