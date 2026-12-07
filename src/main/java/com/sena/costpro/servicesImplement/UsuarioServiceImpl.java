@@ -20,8 +20,8 @@ import com.sena.costpro.services.UsuarioService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 
-@Service 
-@RequiredArgsConstructor 
+@Service
+@RequiredArgsConstructor
 public class UsuarioServiceImpl implements UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
@@ -31,13 +31,13 @@ public class UsuarioServiceImpl implements UsuarioService {
     private final PasswordEncoder passwordEncoder;
 
     @Override
-    @Transactional 
+    @Transactional
     public UsuarioDtoResponse guardar(UsuarioDto usuarioDto) {
 
         // 1. Validar que el tipo de documento exista
-        if (usuarioAuthRepository.existsByUser(usuarioDto.getUser())){
-            throw new  IllegalArgumentException(
-                "El user de usuario ya se encuentra registrado");
+        if (usuarioAuthRepository.existsByUser(usuarioDto.getUser())) {
+            throw new IllegalArgumentException(
+                    "El user de usuario ya se encuentra registrado");
         }
         // 2. Validar que el tipo de documento exista
         TipoDocumento tipoDoc = tipoDocRepo.findById(usuarioDto.getTipoDoc())
@@ -45,10 +45,9 @@ public class UsuarioServiceImpl implements UsuarioService {
 
         // 3. Validar que el docuemnto no este registrado
         if (usuarioRepository.existsByTipDocAndNumDoc(
-            tipoDoc,usuarioDto.getNumeDoc())) {
-                throw new IllegalArgumentException(
-                    "El documento ya se encuentra registrado"
-                );
+                tipoDoc, usuarioDto.getNumeDoc())) {
+            throw new IllegalArgumentException(
+                    "El documento ya se encuentra registrado");
         }
 
         // 4. Convertir DTO a entidad Usuario
@@ -86,24 +85,26 @@ public class UsuarioServiceImpl implements UsuarioService {
     @Transactional(readOnly = true)
     public List<UsuarioDtoResponse> listarTodos() {
         return usuarioRepository.findAll()
-        .stream()
-        .map(usuarioMapper::convierteaDto)
-        .toList();
+                .stream()
+                .map(usuarioMapper::convierteaDto)
+                .toList();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public UsuarioDtoResponse consultarPorId(Long id) {
         Usuario usuario = usuarioRepository.findById(id)
-        .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado con id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado con id: " + id));
         return usuarioMapper.convierteaDto(usuario);
     }
 
     @Override
+    @Transactional
     public UsuarioDtoResponse actualizar(Long id, UsuarioDto usuarioDto) {
         Usuario usuarioEncontrado = usuarioRepository.findById(id)
-        .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado con id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado con id: " + id));
 
-        // Actualizar datos 
+        // Actualizar datos
         usuarioEncontrado.setNom(usuarioDto.getNomb());
         usuarioEncontrado.setApe(usuarioDto.getApell());
         usuarioEncontrado.setDir(usuarioDto.getDirec());
@@ -114,9 +115,10 @@ public class UsuarioServiceImpl implements UsuarioService {
     }
 
     @Override
+    @Transactional
     public void eliminar(Long id) {
         Usuario usuarioEncontrado = usuarioRepository.findById(id)
-        .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado con id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Usuario no encontrado con id: " + id));
         usuarioRepository.delete(usuarioEncontrado);
     }
 
