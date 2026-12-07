@@ -16,7 +16,7 @@ import com.sena.costpro.models.usuarios.Cliente;
 import com.sena.costpro.models.usuarios.Trabajador;
 import com.sena.costpro.repositoryes.ClienteRepository;
 import com.sena.costpro.repositoryes.PedidoRepository;
-import com.sena.costpro.repositoryes.ProductoRepository;
+import com.sena.costpro.repositoryes.productos.ProductoRepository;
 import com.sena.costpro.repositoryes.TrabajadorRepository;
 import com.sena.costpro.services.PedidoService;
 
