@@ -14,6 +14,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.sena.costpro.models.inventario.Insumo;
 
 @Entity
 @Table(name = "recetas")
@@ -34,4 +35,8 @@ public class Receta {
 
     @Column(name = "cantidad_por_unidad", nullable = false)
     private Double cantidadPorUnidad;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+@JoinColumn(name = "insumo_id", nullable = false)
+private Insumo insumo;
 }

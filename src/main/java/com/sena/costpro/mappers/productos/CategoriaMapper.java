@@ -1,8 +1,8 @@
-package com.sena.costpro.mappers;
+package com.sena.costpro.mappers.productos;
 
 import org.mapstruct.Mapper;
 
-import com.sena.costpro.dtos.CategoriaDto;
+import com.sena.costpro.dtos.productos.CategoriaDto;
 import com.sena.costpro.models.productos.Categoria;
 
 @Mapper(componentModel = "spring")
