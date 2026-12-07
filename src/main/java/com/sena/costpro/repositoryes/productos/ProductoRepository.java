@@ -1,4 +1,4 @@
-package com.sena.costpro.repositoryes;
+package com.sena.costpro.repositoryes.productos;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

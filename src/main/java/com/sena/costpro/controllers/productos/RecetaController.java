@@ -1,4 +1,4 @@
-package com.sena.costpro.controllers;
+package com.sena.costpro.controllers.productos;
 
 import java.util.List;
 
@@ -6,8 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.sena.costpro.dtos.RecetaDto;
-import com.sena.costpro.services.RecetaService;
+import com.sena.costpro.dtos.productos.RecetaDto;
+import com.sena.costpro.services.productos.RecetaService;
 
 import lombok.RequiredArgsConstructor;
 

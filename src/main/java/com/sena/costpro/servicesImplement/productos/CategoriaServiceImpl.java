@@ -1,14 +1,14 @@
-package com.sena.costpro.servicesImplement;
+package com.sena.costpro.servicesImplement.productos;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.sena.costpro.dtos.CategoriaDto;
-import com.sena.costpro.mappers.CategoriaMapper;
+import com.sena.costpro.dtos.productos.CategoriaDto;
+import com.sena.costpro.mappers.productos.CategoriaMapper;
 import com.sena.costpro.models.productos.Categoria;
-import com.sena.costpro.repositoryes.CategoriaRepository;
-import com.sena.costpro.services.CategoriaService;
+import com.sena.costpro.repositoryes.productos.CategoriaRepository;
+import com.sena.costpro.services.productos.CategoriaService;
 
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;

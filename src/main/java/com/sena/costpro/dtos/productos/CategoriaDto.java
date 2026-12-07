@@ -1,4 +1,4 @@
-package com.sena.costpro.dtos;
+package com.sena.costpro.dtos.productos;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,14 +11,10 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @AllArgsConstructor
 @SuperBuilder
-public class ProductoDto {
+public class CategoriaDto {
 
     private Long id;
     private String nombre;
+    private Boolean activa;
     private String descripcion;
-    private Double precioVenta;
-    private String unidadMedida;
-    private Boolean estado;
-    private Integer stock;
-    private Long categoriaId;
 }

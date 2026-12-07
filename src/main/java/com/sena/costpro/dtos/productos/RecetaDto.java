@@ -1,4 +1,4 @@
-package com.sena.costpro.dtos;
+package com.sena.costpro.dtos.productos;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,4 +16,5 @@ public class RecetaDto {
     private Long id;
     private Long productoId;
     private Double cantidadPorUnidad;
+    private Long insumoId;
 }
