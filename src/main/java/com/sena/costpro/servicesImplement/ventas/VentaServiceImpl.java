@@ -14,8 +14,8 @@ import com.sena.costpro.models.ventas.DetalleVenta;
 import com.sena.costpro.models.ventas.EstadoVenta;
 import com.sena.costpro.models.ventas.Venta;
 import com.sena.costpro.repositoryes.ClienteRepository;
-import com.sena.costpro.repositoryes.ProductoRepository;
 import com.sena.costpro.repositoryes.TrabajadorRepository;
+import com.sena.costpro.repositoryes.productos.ProductoRepository;
 import com.sena.costpro.repositoryes.ventas.VentaRepository;
 import com.sena.costpro.services.ventas.VentaService;
 
