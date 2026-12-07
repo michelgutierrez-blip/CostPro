@@ -11,4 +11,6 @@ public interface RolRepository extends JpaRepository<Rol, Byte> {
     // Metodo paraa buscar un rol por su nombre
     Optional<Rol> findByNombre(String nombre);
 
+    boolean existsByNombre(String nombre);
+
 }
