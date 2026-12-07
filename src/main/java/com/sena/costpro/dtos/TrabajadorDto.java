@@ -20,4 +20,5 @@ public class TrabajadorDto extends UsuarioDto{
  private LocalTime horasTrabajadas;
  private Integer salario;
  private LocalDate fechaContratacion; 
+ private Byte rolId;
 }

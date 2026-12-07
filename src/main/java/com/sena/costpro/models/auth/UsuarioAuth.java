@@ -1,5 +1,6 @@
 package com.sena.costpro.models.auth;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -49,6 +50,10 @@ public class UsuarioAuth {
     @Builder.Default
     @Column(name = "intentos_fallidos", nullable = false)
     private Integer intentosFallidos = 0;
+
+    // Fecha hasta la cual permanece bloqueada la cuenta
+    @Column(name = "bloqueado_hasta")
+    private LocalDateTime bloqueadoHasta;
 
     // Asignacion de roles 
     @OneToMany(mappedBy = "usuarioAuth", cascade = CascadeType.ALL, orphanRemoval = true)
