@@ -28,23 +28,23 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class TrabajadorServiceImpl implements TrabajadorService {
 
-    private final UsuarioRepository usuarioRepository;
-    private final UsuarioAuthRepository usuarioAuthRepository;
-    private final UsuarioAuthRolRepository usuarioAuthRoleRepository;
-    private final RolRepository rolRepository;
-    private final TipoDocRepository tipoDocRepo;
-    private final TrabajadorRepository trabajadorRepository;
-    private final TrabajadorMapper trabajadorMapper;
-    private final PasswordEncoder passwordEncoder;
+        private final UsuarioRepository usuarioRepository;
+        private final UsuarioAuthRepository usuarioAuthRepository;
+        private final UsuarioAuthRolRepository usuarioAuthRoleRepository;
+        private final RolRepository rolRepository;
+        private final TipoDocRepository tipoDocRepo;
+        private final TrabajadorRepository trabajadorRepository;
+        private final TrabajadorMapper trabajadorMapper;
+        private final PasswordEncoder passwordEncoder;
 
-    @Override
-    @Transactional
-    public TrabajadorDto guardar(TrabajadorDto trabajadorDto) {
+        @Override
+        @Transactional
+        public TrabajadorDto guardar(TrabajadorDto trabajadorDto) {
 
         // 1. validar que el usuario  no exista 
         if (usuarioAuthRepository.existsByUser(trabajadorDto.getUser())) {
-            throw new IllegalArgumentException(
-                    "El nombre de usuario ya se encuentra registrado");
+                throw new IllegalArgumentException(
+                        "El nombre de usuario ya se encuentra registrado");
         }
         // 2. buscar el tipo de documento
         TipoDocumento tipoDoc = tipoDocRepo.findById(trabajadorDto.getTipoDoc())
@@ -53,9 +53,9 @@ public class TrabajadorServiceImpl implements TrabajadorService {
 
         // 3. validar que el docuemento no este registrado
         if (usuarioRepository.existsByTipDocAndNumDoc(
-                tipoDoc, trabajadorDto.getNumeDoc())) {
-            throw new IllegalArgumentException(
-                    "El documento ya se encuentra registrado");
+                        tipoDoc, trabajadorDto.getNumeDoc())) {
+                throw new IllegalArgumentException(
+                        "El documento ya se encuentra registrado");
         }
 
         // 4. Buscar el rol 
@@ -88,29 +88,29 @@ public class TrabajadorServiceImpl implements TrabajadorService {
 
         // 9. Retornar los datos del trabjador
         return trabajadorMapper.convierteaDto(trabajadorGuardado);
-    }
+        }
 
-    @Override
-    @Transactional(readOnly = true)
-    public List<TrabajadorDto> listarTodos() {
-        return trabajadorRepository.findAll().stream()
-                .map(trabajadorMapper::convierteaDto)
-                .toList();
-    }
+        @Override
+        @Transactional(readOnly = true)
+        public List<TrabajadorDto> listarTodos() {
+                return trabajadorRepository.findAll().stream()
+                        .map(trabajadorMapper::convierteaDto)
+                        .toList();
+        }
 
-    @Override
-    @Transactional(readOnly = true)
-    public TrabajadorDto consultarPorId(Long id) {
-        Trabajador trabajador = trabajadorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Trabajador no encontrado con id: " + id));
+        @Override
+        @Transactional(readOnly = true)
+        public TrabajadorDto consultarPorId(Long id) {
+                Trabajador trabajador = trabajadorRepository.findById(id)
+                        .orElseThrow(() -> new EntityNotFoundException("Trabajador no encontrado con id: " + id));
         return trabajadorMapper.convierteaDto(trabajador);
-    }
+        }
 
-    @Override
-    @Transactional
-    public TrabajadorDto actualizar(Long id, TrabajadorDto trabajadorDto) {
-        Trabajador trabajadorEncontrado = trabajadorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Trabajador no encontrado con id: " + id));
+        @Override
+        @Transactional
+        public TrabajadorDto actualizar(Long id, TrabajadorDto trabajadorDto) {
+                Trabajador trabajadorEncontrado = trabajadorRepository.findById(id)
+                        .orElseThrow(() -> new EntityNotFoundException("Trabajador no encontrado con id: " + id));
 
         trabajadorEncontrado.setNom(trabajadorDto.getNomb());
         trabajadorEncontrado.setApe(trabajadorDto.getApell());
@@ -123,14 +123,14 @@ public class TrabajadorServiceImpl implements TrabajadorService {
 
         Trabajador trabajadorActualizado = trabajadorRepository.save(trabajadorEncontrado);
         return trabajadorMapper.convierteaDto(trabajadorActualizado);
-    }
+        }
 
-    @Override
-    @Transactional
-    public void eliminar(Long id) {
-        Trabajador trabajadorEncontrado = trabajadorRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Trabajador no encontrado con id: " + id));
+        @Override
+        @Transactional
+        public void eliminar(Long id) {
+                Trabajador trabajadorEncontrado = trabajadorRepository.findById(id)
+                        .orElseThrow(() -> new EntityNotFoundException("Trabajador no encontrado con id: " + id));
         trabajadorRepository.delete(trabajadorEncontrado);
-    }
+        }
 
 }
