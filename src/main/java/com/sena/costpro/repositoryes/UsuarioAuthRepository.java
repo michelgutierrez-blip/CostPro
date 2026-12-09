@@ -3,10 +3,13 @@ package com.sena.costpro.repositoryes;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.sena.costpro.models.auth.UsuarioAuth;
+
+import jakarta.persistence.LockModeType;
 
 public interface UsuarioAuthRepository extends JpaRepository<UsuarioAuth, Long> {
 
@@ -21,4 +24,12 @@ public interface UsuarioAuthRepository extends JpaRepository<UsuarioAuth, Long> 
                         WHERE ua.user = :user
                         """)
         Optional<UsuarioAuth> findByUserWithRolesAndUsuario(@Param("user") String user);
+
+        @Lock(LockModeType.PESSIMISTIC_WRITE)
+        @Query("""
+                        SELECT ua FROM UsuarioAuth ua
+                        WHERE ua.user = :user
+                        """)
+        Optional<UsuarioAuth> findByUserForUpdate(
+                        @Param("user") String user);
 }
