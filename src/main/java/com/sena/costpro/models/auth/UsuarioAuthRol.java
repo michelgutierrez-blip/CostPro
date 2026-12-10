@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
+import jakarta.persistence.PrePersist;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -53,7 +54,14 @@ public class UsuarioAuthRol {
     private LocalDateTime fechaRevocacion;
 
     // Motivo u observacion sobre la asignacion o retiro 
-    @Column(name = "observacion", length = 250)
+        @Column(name = "observacion", length = 250)
     private String observacion;
 
+    // Llena la fecha de asignación automáticamente al guardar
+    @PrePersist
+    protected void alCrear() {
+        if (this.fechaAsignacion == null) {
+            this.fechaAsignacion = LocalDateTime.now();
+        }
+    }
 }
