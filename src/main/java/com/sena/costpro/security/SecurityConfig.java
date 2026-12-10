@@ -165,14 +165,44 @@ public class SecurityConfig {
                                                                 "/api/trabajadores/**")
                                                 .hasAuthority("ROLE_ADMIN")
 
-                                                // ----------------------------------
+                                                                                                // ----------------------------------
                                                 // GESTIÓN DE USUARIOS
                                                 // ----------------------------------
 
                                                 .requestMatchers(
-                                                                "/api/usuarios",
-                                                                "/api/usuarios/**")
+                                                                "/api/usuario",
+                                                                "/api/usuario/**")
                                                 .hasAuthority("ROLE_ADMIN")
+
+                                                                                                // ----------------------------------
+                                                                                                // ----------------------------------
+                                                // INVENTARIO, PROVEEDORES, VENTAS Y PRODUCTOS
+                                                // ----------------------------------
+
+                                                .requestMatchers(
+                                                                "/api/insumos",
+                                                                "/api/insumos/**",
+                                                                "/api/ingresos",
+                                                                "/api/ingresos/**",
+                                                                "/api/alertas",
+                                                                "/api/alertas/**",
+                                                                "/api/proveedores",
+                                                                "/api/proveedores/**",
+                                                                "/api/proveedor-insumos",
+                                                                "/api/proveedor-insumos/**",
+                                                                "/api/ventas",
+                                                                "/api/ventas/**",
+                                                                "/api/productos",
+                                                                "/api/productos/**",
+                                                                "/api/pedidos",
+                                                                "/api/pedidos/**",
+                                                                "/api/categorias",
+                                                                "/api/categorias/**",
+                                                                "/api/recetas",
+                                                                "/api/recetas/**")
+                                                .hasAnyAuthority(
+                                                                "ROLE_ADMIN",
+                                                                "ROLE_TRABAJADOR")
 
                                                 // ----------------------------------
                                                 // DEMÁS SOLICITUDES
