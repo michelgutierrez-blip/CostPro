@@ -16,11 +16,11 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 
                 info = @Info(
 
-                                title = "API REST - Sistema de Gestión Veterinaria",
+                                title = "API REST - Sistema de Gestión de inventario",
 
                                 description = """
                                                 API REST para la gestión de clientes,
-                                                trabajadores y usuarios del sistema veterinario.
+                                                trabajadores y usuarios del sistema de inventario.
 
                                                 Implementa autenticación mediante JWT y
                                                 autorización basada en roles utilizando

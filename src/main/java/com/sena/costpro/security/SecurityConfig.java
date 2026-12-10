@@ -130,8 +130,8 @@ public class SecurityConfig {
                                                                 "/api/clientes/**")
                                                 .hasAnyAuthority(
                                                                 "ROLE_ADMIN",
-                                                                "ROLE_VETERINARIO",
-                                                                "ROLE_AUXILIAR")
+                                                                "ROLE_TRABAJADOR",
+                                                                "ROLE_CLIENTE")
 
                                                 // Buscar clientes mediante POST
                                                 .requestMatchers(
@@ -139,8 +139,8 @@ public class SecurityConfig {
                                                                 "/api/clientes/buscar")
                                                 .hasAnyAuthority(
                                                                 "ROLE_ADMIN",
-                                                                "ROLE_VETERINARIO",
-                                                                "ROLE_AUXILIAR")
+                                                                "ROLE_TRABAJADOR",
+                                                                "ROLE_CLIENTE")
 
                                                 // Actualizar clientes
                                                 .requestMatchers(
@@ -148,7 +148,7 @@ public class SecurityConfig {
                                                                 "/api/clientes/**")
                                                 .hasAnyAuthority(
                                                                 "ROLE_ADMIN",
-                                                                "ROLE_AUXILIAR")
+                                                                "ROLE_TRABAJADOR")
 
                                                 // Eliminar clientes
                                                 .requestMatchers(
