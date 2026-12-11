@@ -174,6 +174,19 @@ public class SecurityConfig {
                                                                 "/api/usuario/**")
                                                 .hasAuthority("ROLE_ADMIN")
 
+                                                
+                                                // ----------------------------------
+                                                // CATÁLOGO DE PRODUCTOS ACTIVOS
+                                                // ----------------------------------
+
+                                                .requestMatchers(
+                                                       HttpMethod.GET,
+                                                    "/api/productos/activos")
+                                                        .hasAnyAuthority(
+                                                                 "ROLE_ADMIN",
+                                                                "ROLE_TRABAJADOR",
+                                                                "ROLE_CLIENTE")
+
                                                                                                 // ----------------------------------
                                                                                                 // ----------------------------------
                                                 // INVENTARIO, PROVEEDORES, VENTAS Y PRODUCTOS

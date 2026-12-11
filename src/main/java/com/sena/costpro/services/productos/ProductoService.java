@@ -1,3 +1,4 @@
+
 package com.sena.costpro.services.productos;
 
 import java.util.List;
@@ -9,6 +10,8 @@ public interface ProductoService {
     ProductoDto guardar(ProductoDto productoDto);
 
     List<ProductoDto> listarTodos();
+
+    List<ProductoDto> listarActivos();
 
     ProductoDto consultarPorId(Long id);
 
