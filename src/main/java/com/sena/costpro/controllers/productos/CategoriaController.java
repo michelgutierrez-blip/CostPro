@@ -1,3 +1,4 @@
+
 package com.sena.costpro.controllers.productos;
 
 import java.util.List;
@@ -59,6 +60,22 @@ public class CategoriaController {
     @GetMapping
     public ResponseEntity<List<CategoriaDto>> listarTodos() {
         return ResponseEntity.ok(categoriaService.listarTodos());
+    }
+
+    // ==================================================
+    // LISTAR CATEGORÍAS ACTIVAS
+    // ==================================================
+
+    @Operation(summary = "Listar categorías activas", description = "Retorna únicamente las categorías activas del catálogo de productos.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Listado de categorías activas obtenido correctamente", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = CategoriaDto.class)))),
+            @ApiResponse(responseCode = "401", description = "No autenticado: token ausente, inválido o vencido", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiErrorResponse.class))),
+            @ApiResponse(responseCode = "403", description = "Sin permisos para esta operación", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiErrorResponse.class))),
+            @ApiResponse(responseCode = "500", description = "Error interno del servidor", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiErrorResponse.class)))
+    })
+    @GetMapping("/activas")
+    public ResponseEntity<List<CategoriaDto>> listarActivas() {
+        return ResponseEntity.ok(categoriaService.listarActivas());
     }
 
     // ==================================================

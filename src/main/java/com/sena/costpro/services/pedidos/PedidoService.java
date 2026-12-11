@@ -1,3 +1,4 @@
+
 package com.sena.costpro.services.pedidos;
 
 import java.util.List;
@@ -9,6 +10,9 @@ public interface PedidoService {
     PedidoDto guardar(PedidoDto pedidoDto);
 
     List<PedidoDto> listarTodos();
+
+    // Listar los pedidos del cliente autenticado
+    List<PedidoDto> listarMisPedidos(String username);
 
     PedidoDto consultarPorId(Long id);
 

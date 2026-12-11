@@ -175,17 +175,31 @@ public class SecurityConfig {
                                                 .hasAuthority("ROLE_ADMIN")
 
                                                 
+                                                
                                                 // ----------------------------------
-                                                // CATÁLOGO DE PRODUCTOS ACTIVOS
+                                                // CATÁLOGO DE PRODUCTOS Y CATEGORÍAS ACTIVAS
                                                 // ----------------------------------
 
                                                 .requestMatchers(
-                                                       HttpMethod.GET,
-                                                    "/api/productos/activos")
-                                                        .hasAnyAuthority(
-                                                                 "ROLE_ADMIN",
-                                                                "ROLE_TRABAJADOR",
-                                                                "ROLE_CLIENTE")
+                                                        HttpMethod.GET,
+                                                        "/api/productos/activos",
+                                                        "/api/categorias/activas")
+                                                .hasAnyAuthority(
+                                                        "ROLE_ADMIN",
+                                                        "ROLE_TRABAJADOR",
+                                                        "ROLE_CLIENTE")
+
+                                                
+// ----------------------------------
+// PEDIDOS DEL CLIENTE AUTENTICADO
+// ----------------------------------
+
+.requestMatchers(
+        HttpMethod.GET,
+        "/api/pedidos/mis-pedidos")
+.hasAuthority("ROLE_CLIENTE")
+
+
 
                                                                                                 // ----------------------------------
                                                                                                 // ----------------------------------

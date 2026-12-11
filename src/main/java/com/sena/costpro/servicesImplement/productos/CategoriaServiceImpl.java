@@ -1,3 +1,4 @@
+
 package com.sena.costpro.servicesImplement.productos;
 
 import java.util.List;
@@ -40,6 +41,14 @@ public class CategoriaServiceImpl implements CategoriaService {
     @Override
     public List<CategoriaDto> listarTodos() {
         return categoriaRepository.findAll().stream()
+                .map(categoriaMapper::convierteaDto)
+                .toList();
+    }
+
+    // Listar únicamente categorías activas
+    @Override
+    public List<CategoriaDto> listarActivas() {
+        return categoriaRepository.findByActivaTrue().stream()
                 .map(categoriaMapper::convierteaDto)
                 .toList();
     }

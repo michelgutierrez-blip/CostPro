@@ -2,6 +2,7 @@ package com.sena.costpro.controllers.pedidos;
 
 import java.util.List;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -61,6 +62,27 @@ public class PedidoController {
     public ResponseEntity<List<PedidoDto>> listarTodos() {
         return ResponseEntity.ok(pedidoService.listarTodos());
     }
+
+
+// ==================================================
+// LISTAR MIS PEDIDOS
+// ==================================================
+
+@Operation(summary = "Listar mis pedidos", description = "Retorna únicamente los pedidos del cliente autenticado.")
+@ApiResponses(value = {
+        @ApiResponse(responseCode = "200", description = "Pedidos obtenidos correctamente", content = @Content(mediaType = "application/json", array = @ArraySchema(schema = @Schema(implementation = PedidoDto.class)))),
+        @ApiResponse(responseCode = "401", description = "No autenticado: token ausente, inválido o vencido", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiErrorResponse.class))),
+        @ApiResponse(responseCode = "403", description = "Sin permisos para esta operación", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiErrorResponse.class))),
+        @ApiResponse(responseCode = "500", description = "Error interno del servidor", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ApiErrorResponse.class)))
+})
+@GetMapping("/mis-pedidos")
+public ResponseEntity<List<PedidoDto>> listarMisPedidos(
+        Authentication authentication) {
+
+    return ResponseEntity.ok(
+            pedidoService.listarMisPedidos(authentication.getName()));
+}
+
 
     // ==================================================
     // CONSULTAR POR ID
