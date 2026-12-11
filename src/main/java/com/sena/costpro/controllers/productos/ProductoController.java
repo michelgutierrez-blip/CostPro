@@ -62,6 +62,45 @@ public class ProductoController {
         return ResponseEntity.ok(productoService.listarTodos());
     }
 
+
+// ==================================================
+// LISTAR PRODUCTOS ACTIVOS
+// ==================================================
+
+@Operation(
+    summary = "Listar productos activos",
+    description = "Retorna únicamente los productos activos del catálogo."
+)
+@ApiResponses(value = {
+    @ApiResponse(
+        responseCode = "200",
+        description = "Listado obtenido correctamente",
+        content = @Content(
+            mediaType = "application/json",
+            array = @ArraySchema(
+                schema = @Schema(implementation = ProductoDto.class)
+            )
+        )
+    ),
+    @ApiResponse(
+        responseCode = "401",
+        description = "No autenticado"
+    ),
+    @ApiResponse(
+        responseCode = "403",
+        description = "Sin permisos"
+    ),
+    @ApiResponse(
+        responseCode = "500",
+        description = "Error interno del servidor"
+    )
+})
+@GetMapping("/activos")
+public ResponseEntity<List<ProductoDto>> listarActivos() {
+    return ResponseEntity.ok(productoService.listarActivos());
+}
+
+
     // ==================================================
     // CONSULTAR POR ID
     // ==================================================

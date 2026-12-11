@@ -52,6 +52,16 @@ public class ProductoServiceImpl implements ProductoService {
                 .toList();
     }
 
+
+    @Override
+    @Transactional
+    public List<ProductoDto> listarActivos() {
+         return productoRepository.findByEstadoTrue().stream()
+            .map(productoMapper::convierteaDto)
+            .toList();
+}
+
+
     @Override
     @Transactional
     public ProductoDto consultarPorId(Long id) {
