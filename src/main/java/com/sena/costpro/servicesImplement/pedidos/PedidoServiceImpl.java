@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import org.springframework.security.access.AccessDeniedException;
+import com.sena.costpro.repositoryes.UsuarioAuthRepository;
 import com.sena.costpro.dtos.pedidos.DetallePedidoDto;
 import com.sena.costpro.dtos.pedidos.PedidoDto;
 import com.sena.costpro.mappers.pedido.PedidoMapper;
@@ -28,11 +30,15 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class PedidoServiceImpl implements PedidoService {
 
+    
+
     private final PedidoRepository pedidoRepository;
     private final ClienteRepository clienteRepository;
     private final TrabajadorRepository trabajadorRepository;
     private final ProductoRepository productoRepository;
     private final PedidoMapper pedidoMapper;
+    private final UsuarioAuthRepository usuarioAuthRepository;
+
 
     @Override
     @Transactional
@@ -72,6 +78,30 @@ public class PedidoServiceImpl implements PedidoService {
                 .map(pedidoMapper::convierteaDto)
                 .toList();
     }
+
+
+// Listar únicamente los pedidos del cliente autenticado
+@Override
+@Transactional
+public List<PedidoDto> listarMisPedidos(String username) {
+
+    Long usuarioId = usuarioAuthRepository
+            .findByUserWithRolesAndUsuario(username)
+            .orElseThrow(() -> new AccessDeniedException(
+                    "Usuario no autorizado"))
+            .getId();
+
+    Cliente cliente = clienteRepository.findById(usuarioId)
+            .orElseThrow(() -> new AccessDeniedException(
+                    "El usuario no corresponde a un cliente"));
+
+    return pedidoRepository
+            .findByCliente_IdOrderByFechaPedidoDescIdDesc(cliente.getId())
+            .stream()
+            .map(pedidoMapper::convierteaDto)
+            .toList();
+}
+
 
     @Override
     @Transactional

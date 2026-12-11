@@ -1,3 +1,4 @@
+
 package com.sena.costpro.services.productos;
 
 import java.util.List;
@@ -9,6 +10,9 @@ public interface CategoriaService {
     CategoriaDto guardar(CategoriaDto categoriaDto);
 
     List<CategoriaDto> listarTodos();
+
+    // Listar únicamente categorías activas
+    List<CategoriaDto> listarActivas();
 
     CategoriaDto consultarPorId(Long id);
 
